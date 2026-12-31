@@ -14,13 +14,18 @@ Add the exact release to your project's `deps` and use the selected target
 in a Buck2 dependency list.
 
 ```python
-deps = {"mpfr": "buckmod/mpfr@4.2.2.1"}
+deps = {"mpfr": "buckmod/mpfr@4.2.2.2"}
 ```
 
 Buck2 downloads the [upstream sources](https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz) and checks the
 SHA-256 in `BUCK`. The consuming workspace provides the C/C++ and genrule
 toolchains. Use a native little-endian Linux x86-64 or AArch64 host with
 a recent Clang or GCC and GNU binutils.
+
+When packaging shared libraries, keep `libmpfr.so.6` and
+`libgmp.so.10` in the same directory. The loader uses `$ORIGIN`
+to find `libgmp.so.10` even when `--as-needed` removes it
+from the executable's direct dependencies.
 
 ## Verify
 

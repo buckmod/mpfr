@@ -1,6 +1,6 @@
 module(
     "mpfr",
-    version = "4.2.2.1",
+    version = "4.2.2.2",
     deps = {
         "gmp": "buckmod/gmp@6.3.0.1",
     },

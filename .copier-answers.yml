@@ -7,4 +7,4 @@ public_header: src/mpfr.h
 sha256: 826cbb24610bd193f36fde172233fb8c009f3f5c2ad99f644d0dea2e16a20e42
 strip_prefix: mpfr-4.2.2
 url: https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz
-version: 4.2.2.1
+version: 4.2.2.2
