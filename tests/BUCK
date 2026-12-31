@@ -1,0 +1,35 @@
+load("//:tests.bzl", "CASES")
+
+prebuilt_cxx_library(
+    name = "headers",
+    header_only = True,
+    header_dirs = ["//:build[internal]", "//:source[tests]", "//:source[src]"],
+)
+
+cxx_library(
+    name = "support",
+    srcs = ["//:source[support]"],
+    exported_deps = [":headers", "//:mpfr"],
+    exported_preprocessor_flags = [
+        "-std=gnu17",
+        "-DHAVE_CONFIG_H",
+        "-DSRCDIR=\"$(location //:source[tests])\"",
+    ],
+    preferred_linkage = "static",
+)
+
+[
+    cxx_test(
+        name = case,
+        srcs = ["//:source[{}]".format(case)],
+        deps = [":support"],
+        link_style = "static",
+    )
+    for case in CASES
+]
+
+cxx_test(
+    name = "smoke",
+    srcs = ["consumer.cc"],
+    deps = ["//:mpfr"],
+)
